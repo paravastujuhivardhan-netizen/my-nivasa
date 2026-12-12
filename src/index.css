@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Primary Brand Colour System */
+    --jn-navy: #10263b;
+    --jn-navy-deep: #0b1a29;
+    --jn-navy-soft: #1a3754;
+    --jn-blue: #285a88;
+    --jn-slate-blue: #6385a3;
+    --jn-cement: #a6aaa9;
+    --jn-cement-light: #e8ebeb;
+    --jn-bronze: #875c3d;
+    --jn-bronze-dark: #6d482e;
+    --jn-oak: #b88b64;
+    --jn-bronze-light: #f3ece5;
+    --jn-ivory: #f8f7f4;
+    --jn-dashboard-bg: #f1f3f4;
+    --jn-surface: #ffffff;
+    --jn-border: #dde2e6;
+    --jn-border-warm: #e4ded3;
+    --jn-ink: #10263b;
+    --jn-ink-muted: #506070;
+
+    /* Status tokens */
+    --jn-green: #1e6b47;
+    --jn-green-bg: #e7f4ec;
+    --jn-amber: #945610;
+    --jn-amber-bg: #fdf2e2;
+    --jn-red: #9f2f36;
+    --jn-red-bg: #fcebec;
+
+    /* Motion tokens */
+    --jn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --jn-duration-ui: 300ms;
+    --jn-duration-enter: 620ms;
+
+    --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--jn-ink);
+    background-color: var(--jn-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--jn-bronze);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared entrance & micro-interaction animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jnFloatSoft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes jnTiltGentle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes jnWrenchRock {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes jnSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jnDrawStroke {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes jnSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes jnCoinSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jnSweepLight {
+  0% {
+    transform: translateX(-60px) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(140px) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes jnMagnifyScan {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-8px, -5px);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 240ms var(--jn-ease-out) both;
+}
+
+.jn-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--jn-duration-enter) var(--jn-ease-out),
+    transform var(--jn-duration-enter) var(--jn-ease-out);
+}
+
+.jn-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Portal character motion classes */
+.jn-float-idle {
+  animation: jnFloatSoft 4.2s ease-in-out infinite;
+}
+
+.jn-paused .jn-float-idle,
+.jn-paused .jn-spin-slow,
+.jn-paused .jn-magnify-scan {
+  animation-play-state: paused;
+}
+
+.jn-portal-card:hover .jn-prop-key,
+.jn-portal-card:focus-visible .jn-prop-key {
+  animation: jnTiltGentle 1.2s ease-in-out infinite;
+}
+
+.jn-portal-card:hover .jn-prop-wrench,
+.jn-portal-card:focus-visible .jn-prop-wrench {
+  animation: jnWrenchRock 1.3s ease-in-out infinite;
+}
+
+.jn-portal-card:hover .jn-draw-on-hover,
+.jn-portal-card:focus-visible .jn-draw-on-hover {
+  stroke-dasharray: 100;
+  animation: jnDrawStroke 650ms var(--jn-ease-out) forwards;
+}
+
+/* Service background animation primitives triggered on reveal */
+.jn-service-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.jn-service-card[data-inview="true"] .jn-service-draw {
+  animation: jnDrawStroke 900ms var(--jn-ease-out) forwards;
+}
+
+.jn-service-slide {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.jn-service-card[data-inview="true"] .jn-service-slide {
+  animation: jnSlideInRight 680ms var(--jn-ease-out) forwards;
+}
+
+.jn-service-coin {
+  opacity: 0;
+}
+
+.jn-service-card[data-inview="true"] .jn-service-coin {
+  animation: jnCoinSettle 640ms var(--jn-ease-out) forwards;
+}
+
+.jn-service-card[data-inview="true"] .jn-spin-slow {
+  animation: jnSpinSlow 24s linear infinite;
+}
+
+.jn-service-card[data-inview="true"] .jn-magnify-scan {
+  animation: jnMagnifyScan 5.5s ease-in-out infinite;
+}
+
+.jn-service-card:hover .jn-sweep-sheen {
+  animation: jnSweepLight 950ms var(--jn-ease-out) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .jn-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .jn-service-draw {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .jn-service-slide,
+  .jn-service-coin {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
