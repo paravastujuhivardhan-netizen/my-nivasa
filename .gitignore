@@ -1,0 +1,21 @@
+# Local data and hosting credentials
+.env
+.env.*
+.vercel/
+.npmrc
+*.pem
+*.key
+
+# Dependencies, builds and test output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
